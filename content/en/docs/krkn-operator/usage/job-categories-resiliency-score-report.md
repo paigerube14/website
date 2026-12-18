@@ -47,3 +47,19 @@ The report plots resiliency scores over time. In **Separate configuration groups
 Select **Combine configurations by category** to put runs from the selected category into a single chart, including runs with different settings. This helps compare scores across heterogeneous configurations.
 
 When the report includes more than one cluster, each cluster is shown as a separate line so you can compare results across clusters. The report can also be exported as a PDF.
+
+---
+
+## Comparing Scores Against a Baseline
+
+When a run has resiliency scoring enabled, you can optionally set a **baseline score** — a non-negative number that the run's score is compared against, so you can see at a glance whether a run met its target rather than judging the raw score.
+
+- Set the baseline when configuring the run (a **baseline** field appears alongside the resiliency score option), or send `baseline` in the scenario-run API request. Negative values are rejected
+- The baseline is stored with the run and shown next to the score in job lists, run details, and the resiliency history report
+- **Replay carries the baseline forward** together with the scoring flag, so a replayed run is measured against the same target
+- A run without a baseline behaves exactly as before — the feature is fully backward compatible
+- Baselines require the updated `ScenarioRun` CRD shipped with Krkn Operator v1.2.0 — upgrade the CRD before using the field
+
+{{% notice info %}}
+The baseline is discarded when resiliency scoring is disabled for the run.
+{{% /notice %}}
