@@ -49,3 +49,14 @@ Every user **must** belong to a group. A user without a group has no access to t
 | [Elasticsearch Management](elasticsearch-management/) | Configure saved Elasticsearch endpoints for observability |
 | [Cloud Credentials Management](cloud-credentials-management/) | Configure saved cloud provider credentials for scenario injection |
 | [Backup and Restore](backup-restore/) | Back up and restore operator configuration state |
+
+---
+
+## Component Versions
+
+The console's top bar displays the installed component versions (operator, console, Krkn AI, and scenario tooling). The same information is available programmatically:
+
+- `GET /api/v1/components` — authenticated REST endpoint returning the installed component versions and descriptions
+- `kubectl get krkncomponent -n <operator-namespace>` — versions are published to `KrknComponent` custom resources
+
+Versions are stamped at build time from each component's release manifest: the exact Git tag for release builds, or `0.0.0` for development builds. Use these to verify which versions are running before reporting issues or checking [compatibility](../compatibility/).
