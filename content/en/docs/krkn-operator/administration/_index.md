@@ -49,3 +49,4 @@ Every user **must** belong to a group. A user without a group has no access to t
 | [Elasticsearch Management](elasticsearch-management/) | Configure saved Elasticsearch endpoints for observability |
 | [Cloud Credentials Management](cloud-credentials-management/) | Configure saved cloud provider credentials for scenario injection |
 | [Backup and Restore](backup-restore/) | Back up and restore operator configuration state |
+| [Identity Providers](identity-providers/) | Configure Keycloak/Dex OIDC login and manage external identities |
